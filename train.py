@@ -72,7 +72,8 @@ def main():
     ap.add_argument("--envs", type=int, nargs="*", default=[1])
     ap.add_argument("--split", choices=["time", "subject", "env"], default="time")
     ap.add_argument("--img-w", type=float, default=640)
-    ap.add_argument("--img-h", type=float, default=480)
+    ap.add_argument("--img-h", type=float, default=520)  # MM-Fi y reaches ~500
+    ap.add_argument("--device", default=None, help="cuda, mps or cpu (default: auto)")
     ap.add_argument("--epochs", type=int, default=100)
     ap.add_argument("--batch", type=int, default=512)
     ap.add_argument("--lr", type=float, default=1e-3)
@@ -80,7 +81,8 @@ def main():
     ap.add_argument("--out", default="runs/tednet")
     args = ap.parse_args()
 
-    device = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
+    device = args.device or ("cuda" if torch.cuda.is_available()
+                             else "mps" if torch.backends.mps.is_available() else "cpu")
     csi = np.load(os.path.join(args.data, "csi.npy"), mmap_mode="r")
     kpt = np.load(os.path.join(args.data, "kpt.npy"))
     meta = np.load(os.path.join(args.data, "meta.npy"))

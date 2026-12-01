@@ -28,7 +28,7 @@ python train.py --data data/mmfi --envs 1 2 3 4 --split subject   # new people
 python train.py --data data/mmfi --envs 1 2 3 4 --split env       # new room
 ```
 
-`train.py` prints the keypoint coordinate range on start. If it does not fit `--img-w 640 --img-h 480`, set the real image size.
+`train.py` prints the keypoint coordinate range on start. Defaults are `--img-w 640 --img-h 520`, because MM-Fi keypoints reach y ≈ 500; change them if the range does not fit. Use `--device cpu` if MPS fails on a Mac.
 
 Results go to `runs/tednet/best_metrics.json`: average and per-joint PCK, MPJPE in pixels.
 

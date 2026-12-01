@@ -61,7 +61,8 @@ class TEDNet(nn.Module):
         feats = []
         for r in range(self.receivers):
             enc = self.encoders[0 if len(self.encoders) == 1 else r]
-            feats.append(enc(x[:, r:r + 1]))               # (B, 128, 17, 2)
+            # .contiguous(): strided views crash conv2d on MPS with macOS 14
+            feats.append(enc(x[:, r:r + 1].contiguous()))  # (B, 128, 17, 2)
         f = torch.cat(feats, dim=1)                        # (B, 384, 17, 2)
         tokens = f.flatten(2).transpose(1, 2)              # (B, 34, 384)
         z = self.transformer(tokens + self.pos)
